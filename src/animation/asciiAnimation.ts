@@ -223,7 +223,7 @@ export function startAsciiAnimation(
       const collapsed = window.scrollY >= height * 0.65;
       header?.classList.toggle("is-visible", collapsed);
 
-      ctx.font = `${layout.fontSize}px ${FONT}`;
+      ctx.font = `bold ${layout.fontSize}px ${FONT}`;
       ctx.textBaseline = "top";
       ctx.fillStyle = COLOR;
 
