@@ -7,4 +7,7 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  build: {
+    cssMinify: false,
+  },
 })
