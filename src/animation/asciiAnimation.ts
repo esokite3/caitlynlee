@@ -183,8 +183,6 @@ export function startAsciiAnimation(
   }
 
   function movePointer(event: PointerEvent) {
-    if (event.pointerType !== "mouse") return;
-
     pointer.x = event.clientX;
     pointer.y = event.clientY;
   }
@@ -333,7 +331,10 @@ export function startAsciiAnimation(
   frame = requestAnimationFrame(draw);
 
   window.addEventListener("resize", resize);
-  window.addEventListener("pointermove", movePointer);
+  window.addEventListener("pointerdown", movePointer, { passive: true });
+  window.addEventListener("pointerup", clearPointer);
+  window.addEventListener("pointercancel", clearPointer);
+    window.addEventListener("pointermove", movePointer);
   window.addEventListener("blur", clearPointer);
   document.addEventListener("pointerleave", clearPointer);
 
@@ -342,6 +343,9 @@ export function startAsciiAnimation(
     controller.abort();
     cancelAnimationFrame(frame);
     window.removeEventListener("resize", resize);
+    window.removeEventListener("pointerdown", movePointer);
+    window.removeEventListener("pointerup", clearPointer);
+    window.removeEventListener("pointercancel", clearPointer);
     window.removeEventListener("pointermove", movePointer);
     window.removeEventListener("blur", clearPointer);
     document.removeEventListener("pointerleave", clearPointer);
