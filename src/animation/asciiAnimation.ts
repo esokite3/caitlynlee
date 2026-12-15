@@ -164,7 +164,7 @@ export function startAsciiAnimation(
 
   const pointer = { x: -10000, y: -10000 };
 
-  ctx.font = `100px ${FONT}`;
+  ctx.font = `bold 100px ${FONT}`;
   const characterRatio = ctx.measureText("M").width / 100;
 
   function resize() {
