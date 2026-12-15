@@ -1,83 +1,30 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
 
-:root {
-  /* Colors as space-separated RGB channels so Tailwind alpha modifiers
-     (text-ink/70, bg-paper/80, …) resolve correctly. */
-  --color-primary: 11 75 175; /* #0B4BAF */
-  --color-primary-dark: 8 58 138; /* #083A8A */
-  --color-ink: 43 43 43; /* #2B2B2B */
-  --color-paper: 255 255 255; /* #FFFFFF */
-  --color-sticky: 251 232 143; /* #FBE88F */
-  --color-sticky-edge: 244 217 92; /* #F4D95C */
-
-  /* Typography */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
-    'Segoe UI', system-ui, 'Helvetica Neue', Arial, sans-serif;
-  --font-hand: 'Caveat', 'Segoe Script', cursive;
-  /* Decorative note fonts. Files live in /public/fonts and load once present;
-     until then these gracefully fall back to the base hand font. */
-  --font-shabby: 'Another Shabby', var(--font-hand);
-  --font-biro: 'Biro Script Plus', var(--font-hand);
+* {
+  box-sizing: border-box;
 }
 
-/* Drop a matching file in public/fonts to activate (woff2 preferred). */
-@font-face {
-  font-family: 'Another Shabby';
-  src:
-    url('/caitlynlee/fonts/another-shabby.woff2') format('woff2'),
-    url('/caitlynlee/fonts/another-shabby.woff') format('woff'),
-    url('/caitlynlee/fonts/another-shabby.ttf') format('truetype'),
-    url('/caitlynlee/fonts/another-shabby.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
 }
 
-@font-face {
-  font-family: 'Biro Script Plus';
-  src:
-    url('/caitlynlee/fonts/biro-script.woff2') format('woff2'),
-    url('/caitlynlee/fonts/biro-script.woff') format('woff'),
-    url('/caitlynlee/fonts/biro-script.otf') format('opentype'),
-    url('/caitlynlee/fonts/biro-script.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
+body {
+  margin: 0;
+  background: #fff;
+  color: #333;
+  font-family: "DM Sans", sans-serif;
 }
 
-@layer base {
-  html {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-  }
-
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background-color: rgb(var(--color-paper));
-    color: rgb(var(--color-primary));
-    font-family: var(--font-sans);
-  }
-
-  /* Consistent, visible keyboard focus */
-  :focus-visible {
-    outline: 2px solid rgb(var(--color-primary));
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
+button,
+input,
+textarea,
+select {
+  font: inherit;
 }
 
-/* Respect reduced-motion at the platform level too */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+p {
+  font-size: small;
 }
